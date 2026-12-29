@@ -1,0 +1,66 @@
+job_id,company,title,place,answer,reason
+8097801,Stripe,"Software Engineer, Intern (Summer or Winter)",Dublin,no,country
+8114161,Datadog,Software Engineering Intern,"Madrid, Spain",no,country
+8130805,Stripe,"Software Engineer, Intern (Summer)",Toronto,no,country
+8130807,Stripe,"Software Engineer, Intern ",Bucharest,no,country
+8130883,Stripe,"Software Engineer, Intern",Singapore,no,country
+8138034,Pinterest,Software Engineering Intern 2027 (Dublin),"Dublin, IE",no,country
+8138039,Pinterest,Software Engineering Intern 2027 (Toronto),"Toronto, ON, CA",no,country
+8138090,Pinterest,Master's Machine Learning Internship 2027 (USA),"San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US",no,degree
+8138097,Pinterest,Master's Data Science Internship 2027 (USA),"San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US",no,degree
+8140140,Pinterest,PhD Machine Learning Internship 2027 (USA),"San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US",no,degree
+8140169,Pinterest,PhD Data Science Internship 2027 (USA),"San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US",no,degree
+8140217,Pinterest,UX Quantitative Research Intern (USA),"Remote, US; San Francisco, CA, US; Seattle, WA, US; New York, NY, US",no,degree
+8186442,Stripe,"Financial Data Analyst Intern, Technical Operations",Singapore,no,country
+8197899,Waymo,"2027 Summer Intern, PhD, Safety Research, Human Behavior Analytics","Mountain View, CA, USA",no,degree
+8203657,Datadog,Research Science Intern (PhD),"New York, New York, USA; Pittsburgh, Pennsylvania, USA",no,degree
+8214745,Pinterest,Software Engineering Intern 2027 (Zurich),"Zurich, CH",no,country
+8214757,Pinterest,Machine Learning Intern 2027 (Zurich),"Zurich, CH",no,degree
+8221851,Waymo,"2027 Summer Intern, MS/PhD, Software/ML Engineer, Simulation","Mountain View, California, USA",no,degree
+8221956,Waymo,"2027 Summer Intern, PhD, Data Science","Mountain View, CA, USA; San Francisco, CA, USA",no,degree
+8227640,Waymo,"2027 Summer Intern, PhD, Research Scientist, Foundation Models","Mountain View, CA, USA",no,degree
+8233746,Waymo,"2027 Summer Intern, MS/PhD, Software Engineer, Sys Intel & Machine Learning","Mountain View, CA, USA",no,degree
+8234161,Waymo,"2027 Summer Intern, MS/PhD, Software Engineering, Onboard Software Integrity","Mountain View, CA, USA",no,degree
+8237997,Waymo,"2027 Summer Intern, PhD, Machine Learning Research, Planning/Prediction","Mountain View, CA, USA",no,degree
+8242619,Roblox,[2027] Data Scientist - PhD Intern,"San Mateo, CA, United States",no,degree
+8243556,Waymo,"2027 Summer Intern, MS/PhD, Machine Learning, Driver Refinement Foundations","Mountain View, CA, USA",no,degree
+8243732,Waymo,"2027 Summer Intern, PhD, Research, World Action Model","Mountain View, CA, USA",no,degree
+8245211,Cloudflare,"Software Engineer Intern (2027) - London, UK",In-Office,no,country
+8257801,Waymo,"2027 Summer Intern, MS/PhD,  Research, Perception Foundation Models","Mountain View, CA, USA",no,degree
+8262154,Waymo,"2027 Summer Intern, PhD, Machine Learning, Planning/Prediction","Mountain View, CA, USA",no,degree
+8265173,Waymo,"2027 Summer Intern, PhD, Research, World Modeling Evaluation","Mountain View, CA, USA",no,degree
+8279620,Waymo,"2027 Summer Intern, MS/PhD, Machine Learning, Planning/Prediction","Mountain View, CA, USA",no,degree
+8283558,Waymo,"2027 Summer Intern, PhD, Machine Learning - World Models and RL Post-Training","Mountain View, California, United States",no,degree
+8288916,Datadog,Research Science Intern (PhD),"New York, New York, USA",no,degree
+8289816,Waymo,"2027 Summer Intern, PhD, Research, Behavior Post-training","Mountain View, CA, USA; San Francisco, CA, USA",no,degree
+8292367,Waymo,"2027 Summer Intern, PhD, Research Scientist, Visual Reasoning","Mountain View, CA, USA",no,degree
+8301854,Waymo,"2027 Summer Intern, PhD, Research, VLM Harnesses for AV Planning","Mountain View, CA, USA",no,degree
+8304574,Waymo,"2027 Summer Intern, MS/PhD, Machine Learning, Driver Refinement Foundations","San Francisco, CA, USA",no,degree
+8306779,Waymo,"2027 Summer Intern, PhD, Research, RSI for Autonomous Driving","Mountain View, CA, USA",no,degree
+8306867,Waymo,"2027 Summer Intern, PhD, Research, Multimodal Foundation Models","Mountain View, CA, USA",no,degree
+8328662,Stripe,"PhD Machine Learning Engineer, Intern","San Francisco, New York City, Seattle",no,degree
+8328664,Stripe,"PhD Machine Learning Engineer, Intern",Toronto,no,degree
+8333122,Stripe,"Master's Machine Learning Engineer, Intern",Toronto,no,degree
+8337719,Waymo,"2027 Summer Intern, PhD, Research Scientist","Mountain View, CA, USA",no,degree
+8351210,Waymo,"2027 Summer Intern, PhD, Machine Learning - Generative World Models & Controllable Simulation","Mountain View, California, United States",no,degree
+8356771,Riot Games,Machine Learning Engineering Intern (Masters/PhD) - Summer 2027,"Los Angeles, USA",no,degree
+8386080,Roblox,"[Summer 2027 Canada] Software Engineer Intern, Engine","Vancouver, British Columbia, Canada",no,country
+8418200,Waymo,"2027 Summer Intern, PhD, Research, Multimodal LLM","Mountain View, CA, USA",no,degree
+8487902,Instacart,"Machine Learning Engineer, PhD Intern",United States - Remote,no,degree
+8487972,Instacart,"Machine Learning PhD Intern, Economics",United States - Remote,no,degree
+8508232,Waymo,"2027 Summer Intern,  MS/PhD, Machine Learning Intern","Mountain View, California",no,degree
+8133710002,Databricks,Software Engineering Intern (2027 Start) - Aarhus,"Aarhus, Denmark",no,country
+7640764002,Databricks,Software Engineering Intern (2027 Start) - Belgrade,"Belgrade, Serbia",no,country
+6866531002,Databricks,Software Engineering Intern (2027 Start) - Berlin,"Berlin, Germany",no,country
+6152695004,Figma,"Software Engineer Intern (London, United Kingdom) (Summer 2027) ","London, England",no,country
+8888848002,Duolingo,"Data Scientist, Intern (PhD)","New York, NY; Pittsburgh, PA",no,degree
+8767723002,Lyft,"Data Science Intern, Algorithms (Summer 2027 - SF/NYC)","San Francisco, CA",no,degree
+8767697002,Lyft,"Data Science Intern, Algorithms (Summer 2027 - Toronto)","Toronto, Canada",no,degree
+8817974002,Lyft,PhD Machine Learning Software Engineer Intern (Summer 2027),"San Francisco, CA",no,degree
+8797819002,Lyft,"Software Engineer Intern, Frontend (Summer 2027)","Mexico City, Mexico",no,country
+8797859002,Lyft,"Software Engineer Intern, Fullstack (Summer 2027 - Toronto)","Toronto, Canada",no,country
+8797069002,Lyft,UX Research Intern (Summer 2027),"Toronto, Canada",no,country
+8886605002,Twitch,Undergrad Software Engineering Intern (Grad Year: Winter 2027),"San Francisco, CA",yes,
+5708589004,Epic Games,Machine Learning Intern,"London,England,United Kingdom",no,degree
+6138134004,Epic Games,Machine Learning Intern,"BLANK,BLANK,Multiple Locations",no,degree
+6138140004,Epic Games,Machine Learning Intern,"Montreal,Quebec,Canada",no,degree

@@ -1,0 +1,375 @@
+{
+  "name": "Find internships",
+  "nodes": [
+    {
+      "id": "f51a281f-c2e5-5f99-822c-bd8d342a29ed",
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5c9ce274-5262-56be-8e42-42c14ebad2fb",
+      "name": "My companies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// The word after boards.greenhouse.io/ in a company's job page\nconst companies = ['scaleai', 'databricks', 'figma', 'stripe', 'duolingo', 'waymo', 'lyft',\n  'instacart', 'cloudflare', 'datadog', 'pinterest', 'twitch', 'roblox', 'coinbase', 'epicgames', 'riotgames'];\n\nreturn companies.map(name => ({ company: name }));\n"
+      }
+    },
+    {
+      "id": "4cf6e92c-7df3-5c96-a971-2c72b16b772d",
+      "name": "Get all their jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "url": "=https://boards-api.greenhouse.io/v1/boards/{{ $json.company }}/jobs?content=true",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "5e86bf92-ee93-5949-8789-16a1cbaa3bcc",
+      "name": "One item per job",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "jobs",
+        "options": {}
+      }
+    },
+    {
+      "id": "ed92cb30-b833-54b8-9e0b-43106a391556",
+      "name": "Only tech internships",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1465c122-3be0-518b-a839-bbcf5de23973",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "\\bintern\\b|internship",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "398f7adb-7e3d-5324-8ac4-e632c1cbc0ed",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "software|machine learning|\\bML\\b|\\bAI\\b|data|research",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      }
+    },
+    {
+      "id": "55bffed6-c54e-55c1-8dab-d2a9e7029da9",
+      "name": "Skip old ones",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "dd551c73-40dc-5cfe-9f98-401531eb11e3",
+      "name": "Clean the text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const job = $json;\n\n// The text comes as a web page. Turn it into plain text.\nconst text = job.content\n  .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '\"').replaceAll('&amp;', '&')\n  .replace(/<\\/(p|li|h\\d|div)>/g, '\\n')\n  .replace(/<[^>]+>/g, ' ')\n  .replaceAll('&nbsp;', ' ').replaceAll('&#39;', \"'\").replaceAll('&amp;', '&').replace(/[ \\t]+/g, ' ').replace(/\\s*\\n\\s*/g, '\\n').trim();\n\nreturn { job_id: String(job.id), company: job.company_name, title: job.title, place: job.location.name, link: job.absolute_url, text };\n"
+      }
+    },
+    {
+      "id": "e9d69b5b-2ac5-5d74-b551-98034e8ceb08",
+      "name": "Read each job",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "K2iaDE0hjfGQzj2Z",
+          "cachedResultName": "Read one job"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "645f7947-6004-5904-a565-65c453d79a02",
+      "name": "Save it",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        300
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "mWR3hnTSw2QcUlLo",
+          "cachedResultName": "internships"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "job_id": "={{ $json.job_id }}",
+            "company": "={{ $json.company }}",
+            "title": "={{ $json.title }}",
+            "place": "={{ $json.place }}",
+            "link": "={{ $json.link }}",
+            "work": "={{ $json.work }}",
+            "fits": "={{ $json.fits }}",
+            "why": "={{ $json.why }}",
+            "status": "new"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "place",
+              "displayName": "place",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "work",
+              "displayName": "work",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fits",
+              "displayName": "fits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "why",
+              "displayName": "why",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "My companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "My companies": {
+      "main": [
+        [
+          {
+            "node": "Get all their jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all their jobs": {
+      "main": [
+        [
+          {
+            "node": "One item per job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per job": {
+      "main": [
+        [
+          {
+            "node": "Only tech internships",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only tech internships": {
+      "main": [
+        [
+          {
+            "node": "Skip old ones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip old ones": {
+      "main": [
+        [
+          {
+            "node": "Clean the text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean the text": {
+      "main": [
+        [
+          {
+            "node": "Read each job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read each job": {
+      "main": [
+        [
+          {
+            "node": "Save it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

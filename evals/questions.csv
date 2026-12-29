@@ -1,0 +1,43 @@
+job_id,company,title,place,answer,reason
+4735665005,scaleai,Machine Learning Research Intern (Summer 2027),"New York, NY; San Francisco, CA",yes,
+4730834005,scaleai,Software Engineering Intern (Summer 2027),"Doha, Qatar ",no,country
+6866538002,databricks,Data Science Intern (2027 Start),"Mountain View, California; San Francisco, California",no,degree
+7011263002,databricks,PhD GenAI Research Scientist Intern,"San Francisco, California",no,degree
+6865687002,databricks,Software Engineering Intern (2027),"Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada",yes,
+8847738002,databricks,Software Engineering Intern (2027 Start) - London,"London, United Kingdom",no,country
+6200626004,figma,"PhD Intern, Data Science (2027)","San Francisco, CA • New York, NY",no,degree
+6143238004,figma,Software Engineer Intern (Summer 2027),"San Francisco, CA • New York, NY",yes,
+8241260,stripe,"High School Internship, Software Engineering (Summer 2027)","Seattle, San Francisco",no,degree
+8333074,stripe,"Master's Machine Learning Engineer, Intern","San Francisco, New York City, Seattle",no,degree
+8130867,stripe,"Software Engineer, Intern",London,no,country
+8128745,stripe,"Software Engineer, Intern (Summer)","San Francisco, Seattle, New York City",yes,
+8928712002,duolingo,AI Research Intern (PhD),"New York, NY; Pittsburgh, PA",no,degree
+8257205,waymo,"2027 Summer Intern, BS/MS/PhD, Software Engineer, Eval Data Infra","Mountain View, CA, USA",yes,
+8464008,waymo,"2027 Summer Intern, MS/PhD, Machine Learning Engineer","Mountain View, California",no,degree
+8193731,waymo,"2027 Summer Intern, MS/PhD, Software Engineer","San Francisco, California",no,degree
+8287385,waymo,"2027 Summer Intern, MS/PhD, Software Engineer, ML Frameworks and Efficiency","Mountain View, CA, USA",no,degree
+8796124002,lyft,"Data Science Intern, Algorithms (Summer 2027 - SF/NYC)","New York, NY",no,degree
+8802332002,lyft,"Software Engineer Intern, Machine Learning (Summer 2027 - Toronto)","Toronto, Canada",no,country
+8488275,instacart,Data Science PhD Intern,United States - Remote,no,degree
+6275583004,snorkelai,Research Internship —  Frontier Benchmarks & Environments,"San Francisco, CA (Hybrid)",no,degree
+6277005004,snorkelai,Research Internship — RL,"San Francisco, CA (Hybrid)",no,degree
+8959826002,graphcore,Cloud Software Engineering Intern,"Gdańsk, Pomeranian Voivodeship, Poland",no,country
+8417735,robinhood,"Software Engineering Intern, iOS (Summer 2027)","Menlo Park, CA",yes,
+8245197,cloudflare,Software Engineer Intern (2027),In-Office,no,country
+8199958,cloudflare,"Software Engineer Intern (2027) - Austin, TX",In-Office,yes,
+8114186,datadog,Software Engineering Intern,"Paris, France",no,country
+8244922,pinterest,Machine Learning Intern 2027 (Dublin),"Dublin, IE",no,country
+8443043,pinterest,"Software Engineer Intern, AI Enablement (USA)","San Francisco, CA, US; Seattle, WA, US",yes,
+8886748002,twitch,Undergrad Software Engineering Intern (Grad Year: Spring 2028),"San Francisco, CA",yes,
+8347779,roblox,[2027] Analytics Data Product Intern,"San Mateo, CA, United States",yes,
+8443370,asana,Software Engineer Intern,"Vancouver, BC",no,country
+8175441,coinbase,Machine Learning Engineer Intern,"Hybrid - San Francisco, CA",no,degree
+5108007008,block,"Applied Research Intern, Proactive Intelligence & Customer World Models (PhD / Graduate Co-op)","Bay Area, CA, United States of America",no,degree
+5210813007,verkada,Backend Software Engineering Intern 2027,"San Mateo, CA United States",yes,
+6594422003,neuralink,"Software Engineer Intern, BCI Applications","Austin, Texas, United States; South San Francisco, California, United States",yes,
+4705214006,astranis,Software Engineer Backend Intern (Summer 2027),"San Francisco, CA",yes,
+4907430101,imc,Deep Learning Research Intern - Summer 2027 - New York,"New York, United States",yes,
+4962456101,imc,Machine Learning Engineer Intern - Summer 2027,"New York, United States",yes,
+6251540004,epicgames,AI Programmer Intern,"Cary,North Carolina,United States",yes,
+8356716,riotgames,Data Engineering Intern - Summer 2027,"Los Angeles, USA",yes,
+8180455,ziprecruiter,Software Engineer - Intern,"Santa Monica, CA",yes,

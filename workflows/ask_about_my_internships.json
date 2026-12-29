@@ -1,0 +1,237 @@
+{
+  "name": "Ask about my internships",
+  "nodes": [
+    {
+      "id": "d25973be-0e93-5773-84b0-92c3fa6bf517",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "webhookId": "1986da29-e8b8-5f55-b51e-e6181fd37c94"
+    },
+    {
+      "id": "11b53e84-98a3-5023-88ba-ccee2c2123ca",
+      "name": "Job helper",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        740,
+        0
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Chat').first().json.chatInput }}",
+        "options": {
+          "systemMessage": "=You help Maya with her internship search. Maya is a third-year Computer Science student. She knows Python, SQL, PyTorch and Flask, and built a bird sound classifier.\n\n- Only talk about the internships in the list below. If the list doesn't say it, say you don't know.\n- When Maya says she applied, call set_status with the job_id from the list.\n- Answer in two or three short sentences.\n\nThe internships she can apply to:\n{{ $json.jobs.map(j => `job_id ${j.job_id}: ${j.company}, ${j.title}, in ${j.place}. Status: ${j.status}. ${j.work}`).join('\\n') }}\n"
+        }
+      }
+    },
+    {
+      "id": "a78ec4eb-a405-5984-bf40-2395bdfa7943",
+      "name": "Qwen 2.5",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        620,
+        240
+      ],
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0,
+          "numCtx": 8192
+        }
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "CDdn2TEHueKoEGr4",
+          "name": "Ollama on my laptop"
+        }
+      }
+    },
+    {
+      "id": "9c01733e-5ed7-5d97-903b-2c29b5a19e9e",
+      "name": "Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        240
+      ],
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Chat').first().json.sessionId }}",
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "ff207aaa-b013-5437-abf5-6f4e20f8486f",
+      "name": "set_status",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        980,
+        240
+      ],
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Save what Maya did with one internship. Always use this when she says she applied.",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "mWR3hnTSw2QcUlLo",
+          "cachedResultName": "internships"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "job_id",
+              "condition": "eq",
+              "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('job_id', `the job_id from list_internships`, 'string') }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('status', `one of: applied, not interested`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0f0b0700-ef6b-4a58-bd90-0be6b19ba661",
+      "name": "Jobs that fit",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "mWR3hnTSw2QcUlLo",
+          "cachedResultName": "internships"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "fits",
+              "condition": "isTrue"
+            }
+          ]
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "41aa1a7e-ef79-4796-9461-71a58be1dde1",
+      "name": "Put them in one list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "jobs",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "Jobs that fit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qwen 2.5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Job helper",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Job helper",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set_status": {
+      "ai_tool": [
+        [
+          {
+            "node": "Job helper",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jobs that fit": {
+      "main": [
+        [
+          {
+            "node": "Put them in one list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Put them in one list": {
+      "main": [
+        [
+          {
+            "node": "Job helper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

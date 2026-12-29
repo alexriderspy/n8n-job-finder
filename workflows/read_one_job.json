@@ -1,0 +1,141 @@
+{
+ "name": "Read one job",
+ "nodes": [
+  {
+   "id": "afe8094b-ab28-5144-8582-a634f81e3474",
+   "name": "Start",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "inputSource": "passthrough"
+   }
+  },
+  {
+   "id": "30227999-d6e3-5fc0-8948-df01716ff2c4",
+   "name": "Read the post",
+   "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+   "typeVersion": 1.2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "text": "={{ $json.title }}\n{{ $json.place }}\n\n{{ $json.text }}",
+    "attributes": {
+     "attributes": [
+      {
+       "name": "degree",
+       "type": "string",
+       "description": "The lowest degree students must be working on to apply. Write one of: high school, bachelor, master, phd. BS, MS or PhD means bachelor. MS or PhD means master. Write not said if the post doesn't say.",
+       "required": true
+      },
+      {
+       "name": "country",
+       "type": "string",
+       "description": "The country of the internship",
+       "required": true
+      },
+      {
+       "name": "graduate_from",
+       "type": "string",
+       "description": "The earliest allowed graduation date, as YYYY-MM. Empty if the post doesn't say.",
+       "required": true
+      },
+      {
+       "name": "graduate_to",
+       "type": "string",
+       "description": "The latest allowed graduation date, as YYYY-MM. Empty if the post doesn't say.",
+       "required": true
+      },
+      {
+       "name": "work",
+       "type": "string",
+       "description": "What the intern will do, in one short, plain sentence",
+       "required": true
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "a78ec4eb-a405-5984-bf40-2395bdfa7943",
+   "name": "Qwen 2.5",
+   "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+   "typeVersion": 1,
+   "position": [
+    220,
+    220
+   ],
+   "parameters": {
+    "model": "qwen2.5:7b",
+    "options": {
+     "temperature": 0,
+     "numCtx": 8192
+    }
+   },
+   "credentials": {
+    "ollamaApi": {
+     "id": "CDdn2TEHueKoEGr4",
+     "name": "Ollama on my laptop"
+    }
+   }
+  },
+  {
+   "id": "b7e132b3-a297-5ae8-ac4c-88b0c4de4bca",
+   "name": "Check my rules",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    560,
+    0
+   ],
+   "parameters": {
+    "mode": "runOnceForEachItem",
+    "jsCode": "const job = $('Start').item.json;\nconst facts = $json.output;\nconst no = [];\n\nconst degree = facts.degree.toLowerCase();\nif (!/bachelor|bs|not said/.test(degree)) no.push(`for ${facts.degree} students`);\nif (!/\\b(US|USA|United States)\\b/i.test(facts.country)) no.push(`it's in ${facts.country}`);\nif (facts.graduate_from > '2028-05') no.push('I graduate too early');\nif (facts.graduate_to && facts.graduate_to < '2028-05') no.push('I graduate too late');\n\nreturn { ...job, ...facts, fits: no.length === 0, why: no.join(', ') };\n"
+   }
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "Read the post",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Qwen 2.5": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Read the post",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read the post": {
+   "main": [
+    [
+     {
+      "node": "Check my rules",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}

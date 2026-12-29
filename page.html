@@ -1,0 +1,15 @@
+<html>
+<head>
+<title>My internships</title>
+<style>
+  body { font-family: system-ui; max-width: 900px; margin: 60px auto; background: #f6f4ee; color: #222; }
+  h1 { font-size: 44px; }
+  a { display: block; background: white; border-radius: 16px; padding: 22px 28px; margin: 16px 0; color: inherit; text-decoration: none; }
+  b { font-size: 24px; } span { color: #777; } p { font-size: 18px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<h1>{{ $json.jobs.length }} internships for you</h1>
+{{ $json.jobs.map(j => `<a href="${j.link}"><b>${j.title}</b><br><span>${j.company}, ${j.place}</span><p>${j.work}</p></a>`).join('') }}
+</body>
+</html>

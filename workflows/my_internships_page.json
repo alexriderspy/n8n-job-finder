@@ -1,0 +1,150 @@
+{
+ "name": "My internships page",
+ "nodes": [
+  {
+   "id": "7956241e-9a03-5edc-81fb-6e0bdb7ea6a8",
+   "name": "Open the page",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "path": "internships",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "bf7b9508-5ce2-53a3-ad7a-3ec0f3f3feef"
+  },
+  {
+   "id": "432d16e8-00d5-5d47-a09b-56ca78ca84a7",
+   "name": "Jobs that fit",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "mWR3hnTSw2QcUlLo",
+     "cachedResultName": "internships"
+    },
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "fits",
+       "condition": "isTrue"
+      }
+     ]
+    },
+    "returnAll": true
+   }
+  },
+  {
+   "id": "bbeadc59-e007-5368-9128-5140b7b91cdd",
+   "name": "Put them in one list",
+   "type": "n8n-nodes-base.aggregate",
+   "typeVersion": 1,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "aggregate": "aggregateAllItemData",
+    "destinationFieldName": "jobs",
+    "options": {}
+   }
+  },
+  {
+   "id": "7391c2ff-5866-5af9-b04e-bb9cf21ff667",
+   "name": "Make the page",
+   "type": "n8n-nodes-base.html",
+   "typeVersion": 1.2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "html": "<html>\n<head>\n<title>My internships</title>\n<style>\n  body { font-family: system-ui; max-width: 900px; margin: 60px auto; background: #f6f4ee; color: #222; }\n  h1 { font-size: 44px; }\n  a { display: block; background: white; border-radius: 16px; padding: 22px 28px; margin: 16px 0; color: inherit; text-decoration: none; }\n  b { font-size: 24px; } span { color: #777; } p { font-size: 18px; margin: 8px 0 0; }\n</style>\n</head>\n<body>\n<h1>{{ $json.jobs.length }} internships for you</h1>\n{{ $json.jobs.map(j => `<a href=\"${j.link}\"><b>${j.title}</b><br><span>${j.company}, ${j.place}</span><p>${j.work}</p></a>`).join('') }}\n</body>\n</html>\n"
+   }
+  },
+  {
+   "id": "6ef3a0fc-494d-5442-99fd-c464bd2ed6a5",
+   "name": "Send it",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.4,
+   "position": [
+    880,
+    0
+   ],
+   "parameters": {
+    "respondWith": "text",
+    "responseBody": "={{ $json.html }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "content-type",
+        "value": "text/html; charset=utf-8"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Open the page": {
+   "main": [
+    [
+     {
+      "node": "Jobs that fit",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Jobs that fit": {
+   "main": [
+    [
+     {
+      "node": "Put them in one list",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Put them in one list": {
+   "main": [
+    [
+     {
+      "node": "Make the page",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Make the page": {
+   "main": [
+    [
+     {
+      "node": "Send it",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ }
+}
